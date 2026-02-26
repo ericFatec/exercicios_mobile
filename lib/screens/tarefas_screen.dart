@@ -13,6 +13,7 @@ class TarefasScreen extends StatefulWidget{
 class _TarefasScreenState extends State<TarefasScreen> {
   final _controller1 = TextEditingController();
   final _controller2 = TextEditingController();
+  Prioridade _selectedPriority = Prioridade.baixa;
 
   String _result = '';
 
@@ -21,7 +22,7 @@ class _TarefasScreenState extends State<TarefasScreen> {
   void _addToList(String name, String desc) {
     if (name.isEmpty) return;
 
-    tarefas.add(Tarefa(name: name, desc: desc));
+    tarefas.add(Tarefa(name: name, desc: desc, prioridade: _selectedPriority));
 
     _controller1.clear();
     _controller2.clear();
@@ -48,6 +49,22 @@ class _TarefasScreenState extends State<TarefasScreen> {
             const SizedBox(height: 8),
             TextInput(controller: _controller2, label: 'Descrição'),
             const SizedBox(height: 8),
+            RadioGroup<Prioridade>(
+              groupValue: _selectedPriority,
+              onChanged: (Prioridade? v) {
+                if (v != null) {
+                  setState(() => _selectedPriority = v);
+                }
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Radio<Prioridade>(value: Prioridade.baixa), Text('Baixa'),
+                  Radio<Prioridade>(value: Prioridade.media), Text('Média'),
+                  Radio<Prioridade>(value: Prioridade.alta), Text('Alta'),
+                ],
+              ),
+            ),
             ElevatedButton(
               onPressed: () => _addToList(_controller1.text, _controller2.text),
               child: const Text('Adicionar Tarefa'),

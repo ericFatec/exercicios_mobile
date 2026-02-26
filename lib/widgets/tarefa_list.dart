@@ -35,6 +35,15 @@ class TarefaList extends StatelessWidget {
                           children: [
                             Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                             Text(item.desc),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Prioridade: ${item.prioridade.name[0].toUpperCase()}${item.prioridade.name.substring(1)}',
+                              style: const TextStyle(
+                                fontStyle: FontStyle.italic,
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
+                            ),
                           ],
                         ),
                       ),
